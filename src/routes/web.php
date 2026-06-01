@@ -1,23 +1,19 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Livewire\Livewire;
-use Illuminate\Support\Facades\Response;
+use App\Livewire\HomePage;
+use App\Livewire\ProjectsPage;
+use App\Livewire\ProjectDetailPage;
+use App\Livewire\ContactPage;
 
-/* NOTE: Do Not Remove
-/ Livewire asset handling if using sub folder in domain
-*/
+Route::get('/', HomePage::class)
+    ->name('home');
 
-Livewire::setUpdateRoute(function ($handle) {
-    return Route::post(config('app.asset_prefix') . '/livewire/update', $handle);
-});
+Route::get('/projects', ProjectsPage::class)
+    ->name('projects');
 
-Livewire::setScriptRoute(function ($handle) {
-    return Route::get(config('app.asset_prefix') . '/livewire/livewire.js', $handle);
-});
-/*
-/ END
-*/
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/projects/{slug}', ProjectDetailPage::class)
+    ->name('projects.show');
+
+Route::get('/contact', ContactPage::class)
+    ->name('contact');
